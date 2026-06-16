@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Processing | Hybrid IDS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>System Processing</h1>
+            <p>Executing Deep Learning & Machine Learning Pipelines</p>
+        </header>
+
+        <div class="card" style="text-align: center;">
+            <div class="spinner"></div>
+            <h3 style="margin-top: 15px;">[AGENT PROCESSING LOG]</h3>
+            
+            <div class="terminal" id="terminal" style="text-align: left; margin-top: 20px;">
+                </div>
+        </div>
+    </div>
+
+    <script>
+        const taskId = "{{ task_id }}";
+        const terminal = document.getElementById('terminal');
+        
+        async function pollStatus() {
+            try {
+                const response = await fetch(`/api/status/${taskId}`);
+                const data = await response.json();
+                
+                // Update terminal
+                terminal.innerHTML = data.logs.join('<br>');
+                terminal.scrollTop = terminal.scrollHeight; // Auto-scroll
+                
+                if (data.status === 'completed') {
+                    setTimeout(() => {
+                        window.location.href = `/results/${taskId}`;
+                    }, 1000);
+                } else {
+                    setTimeout(pollStatus, 2000); // Poll every 2 seconds
+                }
+            } catch (error) {
+                console.error("Error polling status:", error);
+            }
+        }
+        
+        // Start polling
+        pollStatus();
+    </script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Authentication | Hybrid IDS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="login-body">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <div class="login-container">
+        <div class="login-card glass-panel">
+            <div class="login-header">
+                <div class="security-badge">
+                    <span class="pulse-dot"></span> System Secured
+                </div>
+                <h2>Hybrid IDS Core</h2>
+                <p>Authorized Personnel Only</p>
+            </div>
+
+            {% if error %}
+            <div class="error-banner">
+                {{ error }}
+            </div>
+            {% endif %}
+
+            <form action="/login" method="POST" class="login-form">
+                <div class="input-group">
+                    <label for="username">Operator ID</label>
+                    <input type="text" id="username" name="username" placeholder="Enter your ID" required autocomplete="off">
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Access Key</label>
+                    <input type="password" id="password" name="password" placeholder="••••••••" required>
+                </div>
+
+                <div class="form-actions">
+                    <label class="remember-me">
+                        <input type="checkbox"> Remember Node
+                    </label>
+                    <a href="#" class="forgot-link">Recover Access</a>
+                </div>
+
+                <button type="submit" class="btn-glow">Initialize Session</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

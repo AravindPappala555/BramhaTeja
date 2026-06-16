@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hybrid IDS Framework | Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Hybrid Intrusion Detection System</h1>
+            <p>Real-Time Automated Cyber Threat Classification</p>
+        </header>
+
+        <div class="card">
+            <h2>Tabular IDS Module (Network Traffic)</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 20px;">Upload CICIDS-2017 compatible network flow data (CSV).</p>
+            <form action="/process" method="POST" enctype="multipart/form-data">
+                <input type="hidden" name="analysis_type" value="network">
+                <div class="form-group">
+                    <label for="network_file">Network Flow Dataset (.csv)</label>
+                    <input type="file" id="network_file" name="network_file" accept=".csv" required>
+                </div>
+                <button type="submit" class="btn-glow">Run Network Analysis (SGD Classifier)</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>Text IDS Module (Cyber Threat Intelligence)</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 20px;">Input threat reports, IoCs, or security logs for NLP classification.</p>
+            <form action="/process" method="POST">
+                <input type="hidden" name="analysis_type" value="text">
+                <div class="form-group">
+                    <label for="threat_text">Cyber Threat Text / Logs</label>
+                    <textarea id="threat_text" name="threat_text" placeholder="Paste unstructured threat intelligence data here..." required></textarea>
+                </div>
+                <button type="submit" class="btn-glow">Run Text Analysis (DistilBERT)</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        if (window.performance) {
+            const navEntries = window.performance.getEntriesByType("navigation");
+            if (navEntries.length > 0 && navEntries[0].type === "reload") {
+                // If the user hit refresh, destroy the session
+                window.location.replace("/logout");
+            }
+        }
+    </script>
+</body>
+</html>

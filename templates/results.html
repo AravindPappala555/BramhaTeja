@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Analysis Results | Hybrid IDS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Detection Results</h1>
+            <p>Final Analysis & Report</p>
+        </header>
+
+        <div class="card glass-panel" style="background: var(--card-bg);">
+            <h2>Threat Identification Report</h2>
+            
+            <table class="result-table">
+                <tr>
+                    <th>Execution Module</th>
+                    <td>{{ result.module }}</td>
+                </tr>
+                <tr>
+                    <th>Classification Outcome</th>
+                    <td class="{% if result.classification == 'Attack' %}status-attack{% else %}status-benign{% endif %}">
+                        {{ result.classification }}
+                    </td>
+                </tr>
+                <tr>
+                    <th>Specific Threat Category</th>
+                    <td>{{ result.threat_type }}</td>
+                </tr>
+                <tr>
+                    <th>Model Confidence Score</th>
+                    <td>{{ result.confidence }}%</td>
+                </tr>
+                <tr>
+                    <th>Processing Time</th>
+                    <td>{{ time }} seconds</td>
+                </tr>
+                <tr>
+                    <th>Timestamp</th>
+                    <td>{{ result.timestamp }}</td>
+                </tr>
+            </table>
+
+            <div style="margin-top: 30px; display: flex; justify-content: center;">
+                <a href="/logout" style="width: 100%; text-decoration: none;">
+                    <button class="btn-glow" style="background: linear-gradient(135deg, var(--border-color) 0%, #475569 100%);">
+                        Log Out & Run New Analysis
+                    </button>
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
