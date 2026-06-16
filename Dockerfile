@@ -18,4 +18,4 @@ COPY . .
 EXPOSE 5001
 
 # Run gunicorn
-CMD ["gunicorn", "--bind", "0.0.0.0:5001", "--workers", "3", "--threads", "2", "app:app"]
+CMD ["gunicorn", "--bind", "0.0.0.0:5001", "--workers", "1", "--threads", "10", "app:app"]
